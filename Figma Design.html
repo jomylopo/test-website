@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jen Miles | Miami Real Estate</title>
+  <meta name="description" content="Jen Miles — top-producing real estate agent in Miami, FL. Luxury homes, waterfront properties, and expert market guidance.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --navy:       #0f1c2e;
+      --navy-deep:  #0a131f;
+      --blue:       #2e7ef5;
+      --blue-light: #99c7ff;
+      --bg:         #f7f9fc;
+      --border:     #e2e7ef;
+      --text-dark:  #0f1c2e;
+      --text-mid:   #4a5568;
+      --text-light: #718096;
+      --white:      #ffffff;
+      --gold:       #e8a427;
+      --green:      #38a269;
+
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans:  'Inter', system-ui, sans-serif;
+      --nav-h:      68px;
+      --max:        1280px;
+      --gutter:     80px;
+      --radius:     12px;
+      --t:          .22s;
+      --ease:       cubic-bezier(.25,.46,.45,.94);
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; }
+    input, textarea { font-family: inherit; }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--white);
+      background: var(--blue);
+      padding: 14px 30px;
+      border-radius: 8px;
+      transition: background var(--t) var(--ease);
+    }
+    .btn-primary:hover { background: #1a6de0; }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--white);
+      background: transparent;
+      padding: 12px 30px;
+      border-radius: 8px;
+      border: 2px solid rgba(255,255,255,.5);
+      transition: border-color var(--t), background var(--t);
+    }
+    .btn-ghost:hover { border-color: var(--white); background: rgba(255,255,255,.08); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      background: transparent;
+      padding: 12px 30px;
+      border-radius: 8px;
+      border: 2px solid var(--text-dark);
+      transition: background var(--t), color var(--t);
+    }
+    .btn-outline:hover { background: var(--text-dark); color: var(--white); }
+
+    /* ── NAV ── */
+    .nav {
+      position: fixed;
+      inset-inline: 0;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: var(--navy);
+      transition: box-shadow var(--t);
+    }
+    .nav--scrolled { box-shadow: 0 2px 20px rgba(0,0,0,.4); }
+
+    .nav__inner {
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav__logo {
+      font-family: var(--font-serif);
+      font-size: 1.375rem;
+      font-weight: 400;
+      color: var(--white);
+    }
+
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .nav__links a {
+      font-size: .875rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.8);
+      transition: color var(--t);
+    }
+    .nav__links a:hover { color: var(--white); }
+
+    .nav__burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      width: 36px;
+      height: 36px;
+      padding: 4px;
+      justify-content: center;
+    }
+    .nav__burger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--white);
+      transition: transform var(--t), opacity var(--t);
+      transform-origin: center;
+    }
+    .nav--open .nav__burger span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav--open .nav__burger span:nth-child(2) { opacity: 0; }
+    .nav--open .nav__burger span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100svh;
+      min-height: 640px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://www.figma.com/api/mcp/asset/056a7e2f-7993-4049-9e67-faa5e75362ad');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg,
+        rgba(15,28,46,.92) 0%,
+        rgba(15,28,46,.70) 60%,
+        rgba(10,19,32,.88) 100%);
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 1;
+      padding-top: var(--nav-h);
+      padding-inline: var(--gutter);
+      max-width: var(--max);
+      margin-inline: auto;
+      width: 100%;
+    }
+
+    .hero__eyebrow {
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.6);
+      margin-bottom: 22px;
+    }
+
+    .hero__headline {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+
+    .hero__headline em {
+      color: var(--blue-light);
+      font-style: italic;
+    }
+
+    .hero__sub {
+      font-size: 1.125rem;
+      font-weight: 400;
+      color: rgba(255,255,255,.7);
+      max-width: 480px;
+      margin-bottom: 44px;
+      line-height: 1.7;
+    }
+
+    .hero__ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* ── STATS ── */
+    .stats {
+      background: var(--navy);
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stats__inner {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: var(--max);
+      padding-inline: var(--gutter);
+    }
+
+    .stat {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding-inline: 48px;
+    }
+
+    .stat__num {
+      font-family: var(--font-serif);
+      font-size: 2.625rem;
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .stat__label {
+      font-size: .625rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.45);
+    }
+
+    .stat-divider {
+      width: 1px;
+      height: 60px;
+      background: rgba(255,255,255,.1);
+      flex-shrink: 0;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      background: #e2e7ef;
+      padding-block: 100px;
+    }
+
+    .about__inner {
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+      display: flex;
+      gap: 96px;
+      align-items: center;
+    }
+
+    .about__photo-wrap {
+      position: relative;
+      flex-shrink: 0;
+      width: 400px;
+      height: 500px;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .about__photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about__badge {
+      position: absolute;
+      right: -10px;
+      bottom: 88px;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--blue);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .about__badge-num {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .about__badge-text {
+      font-size: .5rem;
+      font-weight: 600;
+      color: rgba(255,255,255,.88);
+      letter-spacing: .3px;
+      line-height: 1.4;
+    }
+
+    .about__text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .about__eyebrow {
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+    .about__title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--text-dark);
+    }
+
+    .about__body {
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.75;
+      color: var(--text-mid);
+      max-width: 560px;
+    }
+
+    .about__creds {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .about__cred {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .about__cred-check {
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    .about__cred-text {
+      font-size: .9375rem;
+      color: var(--text-mid);
+    }
+
+    /* ── LISTINGS ── */
+    .listings {
+      background: var(--bg);
+      padding-block: 100px;
+    }
+
+    .listings__inner {
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+      display: flex;
+      flex-direction: column;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .section-eyebrow {
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 2.875rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--text-dark);
+    }
+
+    .listings__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      width: 100%;
+    }
+
+    .listing-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow var(--t);
+    }
+    .listing-card:hover { box-shadow: 0 8px 32px rgba(15,28,46,.12); }
+
+    .listing-card__photo {
+      position: relative;
+      height: 280px;
+      overflow: hidden;
+    }
+
+    .listing-card__photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s var(--ease);
+    }
+    .listing-card:hover .listing-card__photo img { transform: scale(1.04); }
+
+    .listing-card__badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      font-size: .6875rem;
+      font-weight: 600;
+      color: var(--white);
+      padding: 5px 12px;
+      border-radius: 6px;
+    }
+    .listing-card__badge--sale { background: var(--blue); }
+    .listing-card__badge--sold { background: var(--green); }
+
+    .listing-card__body {
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .listing-card__price {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 400;
+      color: var(--text-dark);
+    }
+
+    .listing-card__address {
+      font-size: .9375rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .listing-card__city {
+      font-size: .8125rem;
+      color: var(--text-light);
+    }
+
+    .listing-card__divider {
+      height: 1px;
+      background: var(--border);
+      margin-block: 4px;
+    }
+
+    .listing-card__meta {
+      display: flex;
+      gap: 14px;
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      background: var(--white);
+      padding-block: 100px;
+    }
+
+    .testimonials__inner {
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+      display: flex;
+      flex-direction: column;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      width: 100%;
+    }
+
+    .testi-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .testi-stars {
+      font-size: 1.125rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+
+    .testi-quote {
+      font-size: .9375rem;
+      font-style: italic;
+      line-height: 1.7;
+      color: var(--text-mid);
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .testi-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .testi-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .testi-name {
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .testi-role {
+      font-size: .75rem;
+      color: var(--text-light);
+    }
+
+    /* ── CONTACT ── */
+    .contact {
+      background: var(--navy);
+      padding-block: 100px;
+    }
+
+    .contact__inner {
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+      display: flex;
+      gap: 96px;
+      align-items: flex-start;
+    }
+
+    .contact__text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 8px;
+    }
+
+    .contact__eyebrow {
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.55);
+    }
+
+    .contact__title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.5vw, 2.875rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--white);
+    }
+
+    .contact__body {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: rgba(255,255,255,.6);
+      max-width: 480px;
+    }
+
+    .contact__detail {
+      font-size: 1.0625rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.75);
+    }
+
+    .contact__form {
+      flex: 1;
+      background: #152840;
+      border-radius: 16px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-field {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 8px;
+      padding: 0 18px;
+      height: 52px;
+      width: 100%;
+      font-size: .9375rem;
+      color: var(--white);
+      transition: border-color var(--t);
+    }
+    .form-field::placeholder { color: rgba(255,255,255,.35); }
+    .form-field:focus { outline: none; border-color: var(--blue); }
+
+    .form-textarea {
+      height: 116px;
+      padding-block: 14px;
+      resize: vertical;
+    }
+
+    .form-submit {
+      background: var(--blue);
+      color: var(--white);
+      font-size: .875rem;
+      font-weight: 600;
+      height: 52px;
+      border-radius: 8px;
+      width: 100%;
+      transition: background var(--t);
+    }
+    .form-submit:hover { background: #1a6de0; }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--navy-deep);
+      padding-block: 36px;
+    }
+
+    .footer__inner {
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .footer__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer__brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--white);
+    }
+
+    .footer__brand-tagline {
+      font-size: .8125rem;
+      color: rgba(255,255,255,.35);
+      letter-spacing: .3px;
+      margin-top: 4px;
+    }
+
+    .footer__links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .footer__links a {
+      font-size: .875rem;
+      color: rgba(255,255,255,.5);
+      transition: color var(--t);
+    }
+    .footer__links a:hover { color: rgba(255,255,255,.85); }
+
+    .footer__divider {
+      height: 1px;
+      background: rgba(255,255,255,.06);
+    }
+
+    .footer__copy {
+      font-size: .75rem;
+      color: rgba(255,255,255,.25);
+      text-align: center;
+      letter-spacing: .3px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      :root { --gutter: 40px; }
+
+      .about__inner {
+        flex-direction: column;
+        gap: 60px;
+      }
+      .about__photo-wrap {
+        width: 100%;
+        max-width: 420px;
+        height: 440px;
+        margin-inline: auto;
+      }
+
+      .listings__grid,
+      .testi-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .listings__grid .listing-card:nth-child(3) { grid-column: 1 / -1; max-width: 380px; margin-inline: auto; }
+
+      .contact__inner {
+        flex-direction: column;
+        gap: 52px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      :root { --gutter: 24px; --nav-h: 60px; }
+
+      .nav__links {
+        position: fixed;
+        inset: 0;
+        flex-direction: column;
+        justify-content: center;
+        background: rgba(10,19,32,.97);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--t);
+        z-index: 100;
+        backdrop-filter: blur(10px);
+      }
+      .nav--open .nav__links { opacity: 1; pointer-events: auto; }
+      .nav__burger { display: flex; }
+
+      .hero__headline { font-size: 2.5rem; }
+
+      .stats {
+        height: auto;
+        padding-block: 48px;
+      }
+      .stats__inner { flex-direction: column; gap: 32px; }
+      .stat-divider { width: 80px; height: 1px; }
+      .stat { padding-inline: 0; }
+
+      .listings__grid,
+      .testi-grid { grid-template-columns: 1fr; }
+      .listings__grid .listing-card:nth-child(3) { max-width: 100%; }
+
+      .footer__top { flex-direction: column; gap: 20px; text-align: center; }
+      .footer__links { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo">Jen Miles</a>
+      <nav class="nav__links" id="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#listings">Listings</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact" class="btn-primary">Get in Touch</a>
+      </nav>
+      <button class="nav__burger" id="nav-burger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__bg"></div>
+      <div class="hero__overlay"></div>
+      <div class="hero__content">
+        <p class="hero__eyebrow">Miami, Florida</p>
+        <h1 class="hero__headline">
+          Your Home.<br>
+          Your Future.<br>
+          <em>Your Agent.</em>
+        </h1>
+        <p class="hero__sub">Over 200 happy clients. Trusted local expertise. Let's find your perfect home.</p>
+        <div class="hero__ctas">
+          <a href="#listings" class="btn-primary">Browse Listings</a>
+          <a href="#contact" class="btn-ghost">Free Consultation</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+      <div class="stats__inner">
+        <div class="stat">
+          <span class="stat__num">12+</span>
+          <span class="stat__label">Years Experience</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat">
+          <span class="stat__num">200+</span>
+          <span class="stat__label">Homes Sold</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat">
+          <span class="stat__num">$180M+</span>
+          <span class="stat__label">In Sales Volume</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat">
+          <span class="stat__num">98%</span>
+          <span class="stat__label">Client Satisfaction</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="about__inner">
+        <div class="about__photo-wrap">
+          <img src="https://www.figma.com/api/mcp/asset/3b100c09-a8ca-4b05-a921-13354efab695" alt="Jen Miles, Real Estate Agent">
+          <div class="about__badge">
+            <span class="about__badge-num">#1</span>
+            <span class="about__badge-text">Agent in Area<br>2023 &amp; 2024</span>
+          </div>
+        </div>
+        <div class="about__text">
+          <p class="about__eyebrow">About Me</p>
+          <h2 class="about__title">Hi, I'm Jen Miles.</h2>
+          <p class="about__body">I've been helping families buy and sell homes in Miami for over 12 years. My approach is straightforward — honest advice, deep market knowledge, and always putting your interests first.</p>
+          <p class="about__body">Whether you're a first-time buyer, a seasoned investor, or looking to sell, I'll guide you through every step with clarity and care.</p>
+          <div class="about__creds">
+            <div class="about__cred">
+              <span class="about__cred-check">✓</span>
+              <span class="about__cred-text">Licensed Florida Realtor, REALTOR® Association</span>
+            </div>
+            <div class="about__cred">
+              <span class="about__cred-check">✓</span>
+              <span class="about__cred-text">Certified Luxury Home Specialist</span>
+            </div>
+            <div class="about__cred">
+              <span class="about__cred-check">✓</span>
+              <span class="about__cred-text">Miami Top Producer — 6 consecutive years</span>
+            </div>
+          </div>
+          <div>
+            <a href="#contact" class="btn-primary">Work With Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTINGS -->
+    <section class="listings" id="listings">
+      <div class="listings__inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Featured Properties</p>
+          <h2 class="section-title">Current Listings</h2>
+        </div>
+        <div class="listings__grid">
+
+          <article class="listing-card">
+            <div class="listing-card__photo">
+              <img src="https://www.figma.com/api/mcp/asset/2afbb4e2-ab87-4d8f-a81e-bd3d1a3f10a0" alt="100 N. Federal Hwy">
+              <span class="listing-card__badge listing-card__badge--sale">For Sale</span>
+            </div>
+            <div class="listing-card__body">
+              <p class="listing-card__price">$4,250,000</p>
+              <p class="listing-card__address">100 N. Federal Hwy #1504</p>
+              <p class="listing-card__city">Miami, FL 33131</p>
+              <div class="listing-card__divider"></div>
+              <div class="listing-card__meta">
+                <span>5 bd</span>
+                <span>4.5 ba</span>
+                <span>4,200 sqft</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="listing-card">
+            <div class="listing-card__photo">
+              <img src="https://www.figma.com/api/mcp/asset/6511dabb-1694-407f-bdf6-03c4b5023ccb" alt="800 Coral Way">
+              <span class="listing-card__badge listing-card__badge--sale">For Sale</span>
+            </div>
+            <div class="listing-card__body">
+              <p class="listing-card__price">$2,875,000</p>
+              <p class="listing-card__address">800 Coral Way, Unit 12</p>
+              <p class="listing-card__city">Miami, FL 33145</p>
+              <div class="listing-card__divider"></div>
+              <div class="listing-card__meta">
+                <span>4 bd</span>
+                <span>3 ba</span>
+                <span>3,100 sqft</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="listing-card">
+            <div class="listing-card__photo">
+              <img src="https://www.figma.com/api/mcp/asset/d6dde70e-5cfd-4da1-b1d1-92f32b95dc6f" alt="215 SE 8th Avenue">
+              <span class="listing-card__badge listing-card__badge--sold">Sold</span>
+            </div>
+            <div class="listing-card__body">
+              <p class="listing-card__price">$6,750,000</p>
+              <p class="listing-card__address">215 SE 8th Avenue</p>
+              <p class="listing-card__city">Miami Beach, FL 33139</p>
+              <div class="listing-card__divider"></div>
+              <div class="listing-card__meta">
+                <span>6 bd</span>
+                <span>6.5 ba</span>
+                <span>7,200 sqft</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+        <a href="#" class="btn-outline">View All Listings</a>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials" id="reviews">
+      <div class="testimonials__inner">
+        <div class="section-header">
+          <p class="section-eyebrow">Client Reviews</p>
+          <h2 class="section-title">What My Clients Say</h2>
+        </div>
+        <div class="testi-grid">
+
+          <div class="testi-card">
+            <p class="testi-stars">★★★★★</p>
+            <p class="testi-quote">"Jordan made the whole process seamless. She found us a home we love and negotiated a price that saved us over $40k. Couldn't recommend her more."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">
+                <img src="https://www.figma.com/api/mcp/asset/573ecdf2-8900-428b-b76c-b81b69704d9d" alt="Mark T.">
+              </div>
+              <div>
+                <p class="testi-name">Mark T.</p>
+                <p class="testi-role">Buyer — Brickell, FL</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="testi-card">
+            <p class="testi-stars">★★★★★</p>
+            <p class="testi-quote">"We sold our home in 9 days, above asking price. Jordan's marketing strategy and network are unmatched. She's the only agent we'll ever use."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">
+                <img src="https://www.figma.com/api/mcp/asset/e54dc700-6866-45af-88ad-7dff7d90f55d" alt="Linda & James R.">
+              </div>
+              <div>
+                <p class="testi-name">Linda &amp; James R.</p>
+                <p class="testi-role">Sellers — Coral Gables, FL</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="testi-card">
+            <p class="testi-stars">★★★★★</p>
+            <p class="testi-quote">"As a first-time buyer I was nervous, but Jordan walked me through everything patiently. She genuinely cares. I have my dream condo thanks to her!"</p>
+            <div class="testi-author">
+              <div class="testi-avatar">
+                <img src="https://www.figma.com/api/mcp/asset/463087a4-da52-43b3-ad6f-7c75a38856da" alt="David M.">
+              </div>
+              <div>
+                <p class="testi-name">David M.</p>
+                <p class="testi-role">Buyer — Downtown Miami</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="contact__inner">
+        <div class="contact__text">
+          <p class="contact__eyebrow">Let's Talk</p>
+          <h2 class="contact__title">Ready to Find<br>Your Next Home?</h2>
+          <p class="contact__body">Whether you're buying, selling, or just exploring options — I'd love to connect. Reach out for a free, no-obligation consultation.</p>
+          <p class="contact__detail">(305) 555-0192</p>
+          <p class="contact__detail">jen@mileshomes.com</p>
+        </div>
+        <div class="contact__form">
+          <input class="form-field" type="text" placeholder="Full Name" autocomplete="name">
+          <input class="form-field" type="email" placeholder="Email Address" autocomplete="email">
+          <input class="form-field" type="tel" placeholder="Phone Number" autocomplete="tel">
+          <textarea class="form-field form-textarea" placeholder="How can I help you?"></textarea>
+          <button class="form-submit" type="submit">Send Message</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__top">
+        <div>
+          <p class="footer__brand-name">Jen Miles</p>
+          <p class="footer__brand-tagline">Real Estate Agent · Miami, FL</p>
+        </div>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="#about">About</a>
+          <a href="#listings">Listings</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="footer__divider"></div>
+      <p class="footer__copy">© 2026 Jen Miles Real Estate. All Rights Reserved. FL License #SL3482901</p>
+
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const nav    = document.getElementById('nav');
+      const burger = document.getElementById('nav-burger');
+      const links  = document.getElementById('nav-links');
+
+      burger.addEventListener('click', function () {
+        const open = nav.classList.toggle('nav--open');
+        this.setAttribute('aria-expanded', String(open));
+      });
+
+      links.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          nav.classList.remove('nav--open');
+          burger.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      window.addEventListener('scroll', function () {
+        nav.classList.toggle('nav--scrolled', window.scrollY > 60);
+      }, { passive: true });
+    })();
+  </script>
+
+</body>
+</html>

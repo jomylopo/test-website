@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Site — Real Estate</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0D1B2A;
+      --gold:   #C9A84C;
+      --light:  #F8F7F4;
+      --gray:   #6B7280;
+      --white:  #FFFFFF;
+      --radius: 12px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--navy);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--navy);
+    }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--gray);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-cta {
+      background: var(--navy);
+      color: var(--white);
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--navy); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 60px 80px 60px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FEF9EE;
+      color: #A07D30;
+      border: 1px solid #F0D999;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 28px;
+      width: fit-content;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+    .hero h1 em { color: var(--gold); font-style: normal; }
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--gray);
+      max-width: 440px;
+      margin-bottom: 40px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--navy);
+      color: var(--white);
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background .2s;
+    }
+    .btn-primary:hover { background: #1a3350; }
+    .btn-outline {
+      border: 2px solid var(--navy);
+      color: var(--navy);
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all .2s;
+    }
+    .btn-outline:hover { background: var(--navy); color: var(--white); }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 52px;
+      padding-top: 32px;
+      border-top: 1px solid #EAECEF;
+    }
+    .stat-number {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .stat-number span { color: var(--gold); }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--gray);
+      margin-top: 2px;
+    }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+      background: var(--light);
+    }
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-card {
+      position: absolute;
+      bottom: 40px;
+      left: 30px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+      max-width: 260px;
+    }
+    .hero-card-label { font-size: 0.7rem; color: var(--gray); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+    .hero-card-value { font-size: 1.4rem; font-weight: 700; color: var(--navy); margin-top: 2px; }
+    .hero-card-sub { font-size: 0.75rem; color: #22C55E; font-weight: 600; margin-top: 4px; }
+
+    /* ── SEARCH BAR ── */
+    .search-section {
+      background: var(--white);
+      padding: 50px 60px;
+    }
+    .search-wrap {
+      max-width: 900px;
+      background: var(--light);
+      border-radius: 16px;
+      padding: 8px 8px 8px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .search-wrap input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      color: var(--navy);
+      outline: none;
+    }
+    .search-wrap input::placeholder { color: var(--gray); }
+    .search-filters {
+      display: flex;
+      gap: 6px;
+    }
+    .filter-btn {
+      background: var(--white);
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--navy);
+      cursor: pointer;
+      transition: border-color .2s;
+    }
+    .filter-btn:hover { border-color: var(--navy); }
+    .search-btn {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      padding: 12px 26px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+    .search-btn:hover { opacity: 0.88; }
+
+    /* ── LISTINGS ── */
+    .listings {
+      padding: 60px 60px 80px;
+      background: var(--white);
+    }
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 36px;
+    }
+    .section-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .view-all {
+      color: var(--navy);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 2px;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .card {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #F0F0F0;
+      transition: transform .25s, box-shadow .25s;
+      background: var(--white);
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.1);
+    }
+    .card-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      background: #E8EDF3;
+    }
+    .card-img-placeholder {
+      width: 100%;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+    .card-body { padding: 20px; }
+    .card-price {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .card-address {
+      font-size: 0.85rem;
+      color: var(--gray);
+      margin-top: 4px;
+    }
+    .card-meta {
+      display: flex;
+      gap: 16px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #F3F4F6;
+    }
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      color: var(--gray);
+      font-weight: 500;
+    }
+    .meta-item svg { flex-shrink: 0; }
+    .card-tag {
+      display: inline-block;
+      background: #EEF2FF;
+      color: #4F46E5;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+    .card-tag.sale { background: #FEF3C7; color: #D97706; }
+
+    /* ── AGENT SECTION ── */
+    .agent-section {
+      background: var(--navy);
+      padding: 80px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .agent-section .section-tag { color: var(--gold); }
+    .agent-section .section-title { color: var(--white); font-size: 2.2rem; }
+    .agent-section p {
+      color: rgba(255,255,255,0.65);
+      margin-top: 16px;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .agent-section .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      margin-top: 32px;
+      display: inline-block;
+    }
+    .agent-section .btn-primary:hover { opacity: 0.88; background: var(--gold); }
+    .agent-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .agent-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .agent-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--navy);
+    }
+    .agent-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--white);
+    }
+    .agent-title {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 1px;
+    }
+    .agent-deals {
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      padding: 80px 60px;
+      background: var(--light);
+    }
+    .testimonials .section-header { margin-bottom: 40px; }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 28px;
+      border: 1px solid #F0F0F0;
+    }
+    .stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; margin-bottom: 14px; }
+    .testimonial-text {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .reviewer-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #E8EDF3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--navy);
+    }
+    .reviewer-name { font-weight: 600; font-size: 0.875rem; }
+    .reviewer-loc { font-size: 0.75rem; color: var(--gray); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.6);
+      padding: 50px 60px 30px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    footer .logo { color: var(--white); display: block; margin-bottom: 12px; }
+    .footer-desc { font-size: 0.85rem; line-height: 1.7; }
+    .footer-col h4 {
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-col ul a {
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color .2s;
+    }
+    .footer-col ul a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { height: 340px; }
+      .hero-left { padding: 48px 24px; }
+      .search-section, .listings, .testimonials { padding-left: 24px; padding-right: 24px; }
+      .cards-grid, .testimonials-grid { grid-template-columns: 1fr 1fr; }
+      .agent-section { grid-template-columns: 1fr; padding: 60px 24px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      footer { padding: 40px 24px 24px; }
+    }
+    @media (max-width: 600px) {
+      .cards-grid, .testimonials-grid { grid-template-columns: 1fr; }
+      .agent-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Prime<span>Realty</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Buy</a></li>
+    <li><a href="#">Sell</a></li>
+    <li><a href="#">Rent</a></li>
+    <li><a href="#">Agents</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Get Started</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="badge">
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="5" fill="#C9A84C"/></svg>
+      #1 Rated Agency in Your Area
+    </div>
+    <h1>Find Your <em>Dream</em> Home with Confidence</h1>
+    <p>We connect buyers and sellers with trusted local agents who deliver results. Explore thousands of listings and make your next move today.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">Browse Listings</a>
+      <a href="#" class="btn-outline">Talk to an Agent</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-number">2.4K<span>+</span></div>
+        <div class="stat-label">Active Listings</div>
+      </div>
+      <div>
+        <div class="stat-number">98<span>%</span></div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+      <div>
+        <div class="stat-number">14<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <svg width="100%" height="100%" viewBox="0 0 700 800" xmlns="http://www.w3.org/2000/svg" style="display:block;background:#E8EDF3;">
+      <!-- Sky -->
+      <rect width="700" height="800" fill="#D6E4F0"/>
+      <!-- Sun -->
+      <circle cx="580" cy="120" r="60" fill="#FEF3C7" opacity="0.8"/>
+      <!-- Clouds -->
+      <ellipse cx="200" cy="160" rx="80" ry="30" fill="white" opacity="0.7"/>
+      <ellipse cx="260" cy="150" rx="60" ry="28" fill="white" opacity="0.7"/>
+      <ellipse cx="450" cy="200" rx="70" ry="25" fill="white" opacity="0.6"/>
+      <!-- Ground -->
+      <rect y="540" width="700" height="260" fill="#C8D8A2"/>
+      <!-- Street -->
+      <rect x="200" y="600" width="300" height="200" fill="#9CA3AF" opacity="0.5"/>
+      <!-- House 1 (main) -->
+      <rect x="180" y="360" width="240" height="200" fill="#FFFFFF"/>
+      <polygon points="180,360 420,360 300,240" fill="#1E293B"/>
+      <!-- Chimney -->
+      <rect x="350" y="260" width="24" height="60" fill="#374151"/>
+      <!-- Windows house 1 -->
+      <rect x="210" y="400" width="55" height="55" fill="#BFDBFE" rx="4"/>
+      <rect x="335" y="400" width="55" height="55" fill="#BFDBFE" rx="4"/>
+      <line x1="237" y1="400" x2="237" y2="455" stroke="#93C5FD" stroke-width="2"/>
+      <line x1="210" y1="427" x2="265" y2="427" stroke="#93C5FD" stroke-width="2"/>
+      <line x1="362" y1="400" x2="362" y2="455" stroke="#93C5FD" stroke-width="2"/>
+      <line x1="335" y1="427" x2="390" y2="427" stroke="#93C5FD" stroke-width="2"/>
+      <!-- Door house 1 -->
+      <rect x="275" y="480" width="50" height="80" fill="#C9A84C" rx="4"/>
+      <circle cx="315" cy="520" r="4" fill="#0D1B2A"/>
+      <!-- House 2 (side) -->
+      <rect x="460" y="420" width="160" height="140" fill="#F3F4F6"/>
+      <polygon points="460,420 620,420 540,330" fill="#374151"/>
+      <!-- Windows house 2 -->
+      <rect x="480" y="450" width="40" height="40" fill="#BFDBFE" rx="3"/>
+      <rect x="555" y="450" width="40" height="40" fill="#BFDBFE" rx="3"/>
+      <!-- Door house 2 -->
+      <rect x="515" y="510" width="30" height="50" fill="#9CA3AF" rx="3"/>
+      <!-- Trees -->
+      <rect x="130" y="470" width="14" height="80" fill="#6B7280"/>
+      <circle cx="137" cy="460" r="35" fill="#4ADE80" opacity="0.8"/>
+      <rect x="530" y="500" width="10" height="60" fill="#6B7280"/>
+      <circle cx="535" cy="492" r="25" fill="#4ADE80" opacity="0.7"/>
+      <!-- Pathway -->
+      <polygon points="280,560 320,560 340,700 260,700" fill="#D1D5DB"/>
+    </svg>
+    <div class="hero-card">
+      <div class="hero-card-label">Median Home Price</div>
+      <div class="hero-card-value">$485,000</div>
+      <div class="hero-card-sub">↑ 8.2% vs last year</div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<section class="search-section">
+  <div class="search-wrap">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" placeholder="Search by city, neighborhood, or ZIP code…" />
+    <div class="search-filters">
+      <button class="filter-btn">Buy</button>
+      <button class="filter-btn">Rent</button>
+      <button class="filter-btn">Price ▾</button>
+      <button class="filter-btn">Type ▾</button>
+    </div>
+    <button class="search-btn">Search</button>
+  </div>
+</section>
+
+<!-- LISTINGS -->
+<section class="listings">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">Featured Properties</div>
+      <div class="section-title">Homes You'll Love</div>
+    </div>
+    <a href="#" class="view-all">View All Listings</a>
+  </div>
+  <div class="cards-grid">
+
+    <div class="card">
+      <div class="card-img-placeholder" style="background:#E8F4F0; font-size:4rem;">🏡</div>
+      <div class="card-body">
+        <span class="card-tag sale">For Sale</span>
+        <div class="card-price">$649,000</div>
+        <div class="card-address">142 Oakwood Drive, Austin, TX 78701</div>
+        <div class="card-meta">
+          <span class="meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            4 Beds
+          </span>
+          <span class="meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-4"/></svg>
+            3 Baths
+          </span>
+          <span class="meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+            2,340 sqft
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-placeholder" style="background:#EEF2FF; font-size:4rem;">🏢</div>
+      <div class="card-body">
+        <span class="card-tag">For Rent</span>
+        <div class="card-price">$3,200<span style="font-size:.85rem;font-weight:400;color:#6B7280">/mo</span></div>
+        <div class="card-address">890 Harbor Blvd, Unit 12, Miami, FL 33101</div>
+        <div class="card-meta">
+          <span class="meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            2 Beds
+          </span>
+          <span class="meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-4"/></svg>
+            2 Baths
+          </span>
+          <span class="meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+            1,100 sqft
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-placeholder" style="background:#FFF7ED; font-size:4rem;">🏘️</div>
+      <div class="card-body">
+        <span class="card-tag sale">For Sale</span>
+        <div class="card-price">$1,250,000</div>
+        <div class="card-address">55 Hillcrest Lane, Scottsdale, AZ 85251</div>
+        <div class="card-meta">
+          <span class="meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            5 Beds
+          </span>
+          <span class="meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-4"/></svg>
+            4 Baths
+          </span>
+          <span class="meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+            4,800 sqft
+          </span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AGENTS -->
+<section class="agent-section">
+  <div>
+    <div class="section-tag">Our Team</div>
+    <div class="section-title">Work with the Best Agents in Town</div>
+    <p>Our certified agents have deep local knowledge and a proven track record of closing deals faster and at better prices than the market average.</p>
+    <a href="#" class="btn-primary">Meet Our Agents</a>
+  </div>
+  <div class="agent-cards">
+    <div class="agent-card">
+      <div class="agent-avatar">SR</div>
+      <div>
+        <div class="agent-name">Sarah Reynolds</div>
+        <div class="agent-title">Senior Listing Agent</div>
+      </div>
+      <div class="agent-deals">142 deals closed</div>
+    </div>
+    <div class="agent-card">
+      <div class="agent-avatar">MK</div>
+      <div>
+        <div class="agent-name">Marcus Kim</div>
+        <div class="agent-title">Buyer's Specialist</div>
+      </div>
+      <div class="agent-deals">98 deals closed</div>
+    </div>
+    <div class="agent-card">
+      <div class="agent-avatar">AT</div>
+      <div>
+        <div class="agent-name">Alicia Torres</div>
+        <div class="agent-title">Luxury Homes Expert</div>
+      </div>
+      <div class="agent-deals">211 deals closed</div>
+    </div>
+    <div class="agent-card">
+      <div class="agent-avatar">JW</div>
+      <div>
+        <div class="agent-name">James Wu</div>
+        <div class="agent-title">Investment Property</div>
+      </div>
+      <div class="agent-deals">176 deals closed</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">Client Stories</div>
+      <div class="section-title">What Our Clients Say</div>
+    </div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">"Sarah found us our dream home in just three weeks. The process was seamless and she always had our best interest at heart."</div>
+      <div class="reviewer">
+        <div class="reviewer-avatar">JM</div>
+        <div>
+          <div class="reviewer-name">Jessica Martinez</div>
+          <div class="reviewer-loc">Austin, TX</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">"Marcus was incredibly knowledgeable about the market. He helped us get $40K over asking price on our listing. Highly recommend!"</div>
+      <div class="reviewer">
+        <div class="reviewer-avatar">DP</div>
+        <div>
+          <div class="reviewer-name">David Park</div>
+          <div class="reviewer-loc">Miami, FL</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">"PrimeRealty made buying our first home completely stress-free. Professional, responsive, and genuinely caring team."</div>
+      <div class="reviewer">
+        <div class="reviewer-avatar">LC</div>
+        <div>
+          <div class="reviewer-name">Lauren Chen</div>
+          <div class="reviewer-loc">Scottsdale, AZ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="logo">Prime<span style="color:var(--gold)">Realty</span></div>
+      <div class="footer-desc">Your trusted partner in finding the perfect home. Serving buyers, sellers, and investors across the country.</div>
+    </div>
+    <div class="footer-col">
+      <h4>Buy</h4>
+      <ul>
+        <li><a href="#">Browse Homes</a></li>
+        <li><a href="#">New Listings</a></li>
+        <li><a href="#">Open Houses</a></li>
+        <li><a href="#">Mortgage Calc</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Sell</h4>
+      <ul>
+        <li><a href="#">List Your Home</a></li>
+        <li><a href="#">Home Valuation</a></li>
+        <li><a href="#">Agent Match</a></li>
+        <li><a href="#">Market Report</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Agents</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 PrimeRealty. All rights reserved.</span>
+    <span>Privacy Policy · Terms of Service</span>
+  </div>
+</footer>
+
+</body>
+</html>
